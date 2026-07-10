@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Track your daily habits and long-term goals. Powered by Firebase.">
+  <title>The Ledger</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="desk-note">— your ledger, kept daily —</div>
+
+  <!-- ============================================================
+       LOGIN SCREEN
+       ============================================================ -->
+  <div class="login-overlay" id="login-screen">
+    <div class="login-book">
+      <div class="login-book__title">The Ledger</div>
+      <div class="login-book__sub">A Daily Reckoning</div>
+      <div class="login-book__divider"></div>
+      
+      <button class="btn-google-login" id="btn-google-signin">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
+          <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+          <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+          <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+        </svg>
+        <span>Sign in with Google</span>
+      </button>
+      
+      <div class="login-book__footer">Your data syncs securely via Google Firebase</div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       APP CONTAINER
+       ============================================================ -->
+  <div class="app-container" id="app">
+    
+    <!-- User Bar -->
+    <div class="user-bar">
+      <div class="user-bar__info">
+        <img class="user-bar__avatar" id="user-avatar" src="" alt="Avatar">
+        <div>
+          <div class="user-bar__greeting" id="greeting">Welcome</div>
+          <div class="user-bar__name" id="user-name">User</div>
+        </div>
+      </div>
+      <button class="btn-sign-out" id="btn-logout">Sign Out</button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tab-nav">
+      <button class="tab-btn active" data-view="dashboard">Overview</button>
+      <button class="tab-btn" data-view="habits">Ledger</button>
+      <button class="tab-btn" data-view="goals">Objectives</button>
+      <button class="tab-btn" data-view="settings">Settings</button>
+    </div>
+
+    <!-- MAIN BOOK -->
+    <div class="book">
+      <div class="spine-stitch"></div>
+      
+      <!-- ======== DASHBOARD VIEW ======== -->
+      <div class="tab-content view-content active" id="view-dashboard">
+        <div class="cover-header">
+          <h1>Overview</h1>
+          <div class="sub">Progress & Stats</div>
+        </div>
+        <div class="page">
+          <div id="dashboard-stats" class="dashboard-grid">
+             <!-- Rendered by dashboard.js -->
+             <div class="loading">calculating...</div>
+          </div>
+          <div id="weekly-chart-container" class="chart-section">
+             <!-- Rendered by dashboard.js -->
+          </div>
+          <div id="heatmap-container" class="chart-section">
+             <!-- Rendered by dashboard.js -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ======== HABITS (LEDGER) VIEW ======== -->
+      <div class="tab-content view-content" id="view-habits">
+        <div class="cover-header">
+          <h1>The Ledger</h1>
+          <div class="sub">a daily reckoning</div>
+        </div>
+        
+        <div class="page">
+          <div class="cards" id="habits-list">
+            <!-- Rendered by habits.js -->
+            <div class="loading">opening the book…</div>
+          </div>
+          
+          <div class="streak-strip">
+            <div>
+              <div class="label">Total Entries</div>
+              <div class="value" id="streakValue">0</div>
+            </div>
+            <div class="wax-seal" id="waxSeal">0%</div>
+          </div>
+        </div>
+        <div style="text-align:center; margin-top:16px;">
+           <button id="btn-add-habit" style="background:transparent; border:1px dashed var(--brass); padding:6px 12px; color:var(--brass); cursor:pointer; font-family:'Courier Prime'; text-transform:uppercase; font-size:10px; border-radius:4px;">+ Add Entry</button>
+        </div>
+      </div>
+
+      <!-- ======== GOALS (OBJECTIVES) VIEW ======== -->
+      <div class="tab-content view-content" id="view-goals">
+        <div class="cover-header">
+          <h1>Objectives</h1>
+          <div class="sub">long-term pursuits</div>
+        </div>
+        <div class="page">
+           <div id="goals-list" class="cards">
+             <!-- Rendered by goals.js -->
+             <div class="loading">fetching objectives…</div>
+           </div>
+        </div>
+        <div style="text-align:center; margin-top:16px;">
+           <button id="btn-add-goal" style="background:transparent; border:1px dashed var(--brass); padding:6px 12px; color:var(--brass); cursor:pointer; font-family:'Courier Prime'; text-transform:uppercase; font-size:10px; border-radius:4px;">+ Add Objective</button>
+        </div>
+      </div>
+
+      <!-- ======== SETTINGS VIEW ======== -->
+      <div class="tab-content view-content" id="view-settings">
+        <div class="cover-header">
+          <h1>Settings</h1>
+          <div class="sub">configurations</div>
+        </div>
+        <div class="page">
+           <div class="cards">
+              <div class="card">
+                 <div class="info">
+                    <div class="title" id="settings-name">User</div>
+                    <div class="desc" id="settings-email">email@example.com</div>
+                 </div>
+              </div>
+              <div class="card">
+                 <div class="info">
+                    <div class="title">Sync Status</div>
+                    <div class="desc">Connected to Firebase</div>
+                 </div>
+              </div>
+           </div>
+        </div>
+      </div>
+
+      <div class="footer-note">stamped honestly, kept privately</div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODALS
+       ============================================================ -->
+
+  <!-- Add/Edit Habit Modal -->
+  <div class="modal-overlay" id="habit-modal">
+    <div class="modal">
+      <div class="modal__header">
+        <div class="modal__title" id="habit-modal-title">New Entry</div>
+        <button class="modal__close" data-close-modal="habit-modal">✕</button>
+      </div>
+      <form id="habit-form">
+        <div class="form-group">
+          <label class="form-label" for="habit-name">Title</label>
+          <input class="form-input" type="text" id="habit-name" placeholder="e.g. Read 10 pages" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Icon</label>
+          <div class="emoji-grid" id="habit-emoji-grid">
+            <!-- Populated by habits.js -->
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="habit-frequency">Frequency</label>
+          <select class="form-select" id="habit-frequency">
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+          </select>
+        </div>
+        <div class="modal__footer">
+          <button type="button" class="btn btn--secondary" data-close-modal="habit-modal">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add/Edit Goal Modal -->
+  <div class="modal-overlay" id="goal-modal">
+    <div class="modal">
+      <div class="modal__header">
+        <div class="modal__title" id="goal-modal-title">New Objective</div>
+        <button class="modal__close" data-close-modal="goal-modal">✕</button>
+      </div>
+      <form id="goal-form">
+        <div class="form-group">
+          <label class="form-label" for="goal-title">Title</label>
+          <input class="form-input" type="text" id="goal-title" placeholder="e.g. Write a novel" required>
+        </div>
+        <div class="form-row" style="display:flex; gap:12px;">
+          <div class="form-group" style="flex:1;">
+            <label class="form-label" for="goal-target">Target</label>
+            <input class="form-input" type="number" id="goal-target" placeholder="100" min="1" required>
+          </div>
+          <div class="form-group" style="flex:1;">
+            <label class="form-label" for="goal-current">Current</label>
+            <input class="form-input" type="number" id="goal-current" placeholder="0" min="0" value="0">
+          </div>
+        </div>
+        <div class="form-row" style="display:flex; gap:12px;">
+          <div class="form-group" style="flex:1;">
+            <label class="form-label" for="goal-unit">Unit</label>
+            <input class="form-input" type="text" id="goal-unit" placeholder="e.g. pages">
+          </div>
+          <div class="form-group" style="flex:1;">
+            <label class="form-label" for="goal-deadline">Deadline</label>
+            <input class="form-input" type="date" id="goal-deadline">
+          </div>
+        </div>
+        <div class="form-group">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <label class="form-label">Milestones</label>
+            <button type="button" class="btn btn--secondary" style="padding:4px 8px; font-size:10px;" id="add-milestone-btn">+ Add</button>
+          </div>
+          <div id="milestones-container" style="display:flex; flex-direction:column; gap:8px; margin-top:8px;">
+            <!-- Dynamic milestone inputs -->
+          </div>
+        </div>
+        <div class="modal__footer">
+          <button type="button" class="btn btn--secondary" data-close-modal="goal-modal">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- APP SCRIPT -->
+  <script type="module" src="js/app.js"></script>
+
+  <!-- Settings Script -->
+  <script type="module">
+    import { onAuthStateChanged } from './js/auth.js';
+    onAuthStateChanged((user) => {
+      if (user) {
+        const nameEl = document.getElementById('settings-name');
+        const emailEl = document.getElementById('settings-email');
+        if (nameEl) nameEl.textContent = user.displayName || 'User';
+        if (emailEl) emailEl.textContent = user.email || '';
+      }
+    });
+  </script>
+</body>
+</html>
